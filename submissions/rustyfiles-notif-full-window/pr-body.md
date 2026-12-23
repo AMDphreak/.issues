@@ -24,6 +24,10 @@ Users who receive lots of notifications had to keep reopening the narrow dock fl
 - `crates/rf-app/src/i18n_en.rs`:
   - Adds English pairs for `"Bu uygulamanın bildirimlerini temizle"` and `"Sütun sayısı"` (maintainers are welcome to refine the Turkish wording).
 
+**Screenshot** (`RUSTYFILES_TOASTS_FAKE=many` — synthetic fixture data, no personal notifications):
+
+![Multi-column Notifications window with three synthetic app groups](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-notif-full-window/notif-window-fake.png)
+
 **How I tried it**
 
 - Windows 11 Build 26300 (`rustc 1.100.1`).
@@ -32,7 +36,10 @@ Users who receive lots of notifications had to keep reopening the narrow dock fl
 - `cargo test -p rf-app --lib actions`: `21 passed; 0 failed`.
 - `cargo test -p rf-app --lib last_window`: `3 passed; 0 failed`.
 - `cargo check -p rf-app`: succeeded (removed unused `HashMap` import in `notif_window.rs` right before committing and re-checked).
+- Live GUI verification on a combined local test build (`RUSTYFILES_CONFIG_DIR` isolated, `RUSTYFILES_MULTI_INSTANCE=1`, `RUSTYFILES_NO_DOCK=1`):
+  - `rustyfiles.exe --notifications` with `RUSTYFILES_TOASTS_FAKE=many`: opened cleanly (`1134×747`, title `Notifications`, screenshot above), zero panics/errors in `rustyfiles.log`.
+  - `rustyfiles.exe --notifications` with live Windows toast notifications (not screenshotted): opened cleanly and stayed alive past `last_window::settle` with zero panics/errors in `rustyfiles.log`.
 
 **What I did not try**
 
-- Did not interactively open `--notifications` against live Windows toast notifications in a running GUI build yet.
+- Did not interactively click through launching/dismissing every live Windows notification inside the open window yet.
