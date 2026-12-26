@@ -3,7 +3,7 @@ Hi! When several updates run at once, the operations list shows each package as 
 
 This PR adds an optional board view for that:
 
-- Each operation is a card that moves through Waiting, Downloading, Verifying, Installing, and Done. A column change slides the card over quickly, then settles it into the slot more slowly. If the next column arrives while the card is still settling, the sideways trip continues and the card keeps settling at the same time. A longer remaining settle uses a higher vertical speed.
+- Each operation is a card that moves through Waiting, Downloading, Verifying, Installing, and Done. A column change slides the card over quickly, then settles it into the slot more slowly. If the next column arrives while the card is still settling, the sideways trip continues and the card keeps settling at the same time. A longer remaining settle uses a higher vertical speed. The slide follows the display refresh and moves the card with a transform, so a progress update does not lay the board out again on every frame.
 - The column headers sit at the top of each column, with the header rule directly under the title. Every column is the same height and fills the operations panel.
 - Each card has a small ring that fills from 0% to 100% for the current step. The ring does not loop.
 - Download progress comes from the growing installer file, compared with the download size when that size is known. Other steps advance from the lines the manager prints. A step with no inner percentage stays at the last measured value until that step finishes.
@@ -51,6 +51,10 @@ After that download finished, the card settled in Done. The header rule sits und
 
 ![Finished ripgrep card in the Done column](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-done-columns.png)
 
+Sixteen installer downloads on the same board. Three cards are still in Downloading, and finished cards stack in Done. Cards below the visible edge continue past the bottom of the panel:
+
+![Sixteen downloads on the operations board](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-parallel-downloads.png)
+
 The Board/List switch restored the classic operation card:
 
 ![Classic list view of the same operations panel](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/list-view.png)
@@ -71,6 +75,7 @@ Package operation preferences, with the board switch on:
 - Board card motion tests: 5 passed.
 - On a real window: board columns, a card in Downloading at 0% and later at 98%, a card in Verifying after that download, a card in Installing at 0% while the live line said starting the install, a finished card in Done with a full ring, a failed card in Done at 100%, the List toggle, and the settings checkbox.
 - On the rebuilt board: a ripgrep installer download showed the card in Downloading, then sliding toward Done, then settled in Done. The header rule stayed under each title, and the five columns shared one height that filled the panel. The later height checks were installer downloads only.
+- Sixteen WinGet installer downloads ran together on the board. Frame intervals stayed near 8 ms, and two frames in that run took longer than 33 ms. The cards crossed columns in a continuous slide.
 
 ## What was not tested
 - macOS and Linux windows were not run.
