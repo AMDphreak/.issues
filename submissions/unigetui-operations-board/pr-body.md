@@ -22,6 +22,18 @@ Relates to #5068
 This is a UniGetUI display change. WinGet still does the install.
 
 ## Screenshots
+Download ring on the rebuilt window, at the start of a VectorCraft download:
+
+![Downloading at 0 percent](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-downloading-start.png)
+
+The same download after the installer file grew. The ring is nearly full, at 98%:
+
+![Downloading at 98 percent](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-downloading-98.png)
+
+After the download finished, the card moved to Verifying:
+
+![Verifying column after the download](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-verifying.png)
+
 Board view while an update is installing, with a failed operation already in Done:
 
 ![Board view with Installing and Done columns](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-installing-and-done.png)
@@ -46,13 +58,12 @@ Package operation preferences, with the board switch on:
 
 ## What was tested
 - Windows 11, debug Avalonia build, portable settings copy.
-- Unit tests for the step tracker and the WinGet download meter: 11 passed.
-- On a real window: board columns, a card in Installing at 0% while the live line said starting the install, a finished card in Done with a full ring, a failed card in Done at 100%, the List toggle, and the settings checkbox.
-- An earlier window of this change also showed a card in Downloading with a partial ring, then Installing, then Done.
+- Unit tests for the step tracker and the WinGet download meter: 11 passed on both net10.0 and the Windows target.
+- On a real window: board columns, a card in Downloading at 0% and later at 98%, a card in Verifying after that download, a card in Installing at 0% while the live line said starting the install, a finished card in Done with a full ring, a failed card in Done at 100%, the List toggle, and the settings checkbox.
 
 ## What was not tested
-- The rebuilt window was not captured again during the download itself, so the partial download ring on that later build is covered by the earlier window and the unit tests.
 - macOS and Linux windows were not run.
 - Other package managers were not exercised on a live window. The step tracker reads the same status and log lines those operations already produce.
+- Workflow runs on this pull request are waiting for a maintainer to approve them. This account cannot approve those runs.
 
-During the window check, the portable copy updated T3 Code from 0.1.17 to 0.1.18 and Postman from 12.26.0 to 12.42.3. An Android Studio update failed before changing the installed 2025.2, because that portable copy was missing the elevation helper.
+During the window check, the portable copy updated T3 Code from 0.1.17 to 0.1.18 and Postman from 12.26.0 to 12.42.3. An Android Studio update failed before changing the installed 2025.2, because that portable copy was missing the elevation helper. The VectorCraft update used for the download screenshots was canceled after the download, so VectorCraft stayed at 0.17.0.
