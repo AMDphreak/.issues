@@ -3,7 +3,8 @@ Hi! When several updates run at once, the operations list shows each package as 
 
 This PR adds an optional board view for that:
 
-- Each operation is a card that moves through Waiting, Downloading, Verifying, Installing, and Done.
+- Each operation is a card that moves through Waiting, Downloading, Verifying, Installing, and Done. A column change slides the card over quickly, then settles it into the slot more slowly. If the next column arrives while the card is still settling, the sideways trip continues and the card keeps settling at the same time. A longer remaining settle uses a higher vertical speed.
+- The column headers sit at the top of each column. Every column is the same height and fills the operations panel.
 - Each card has a small ring that fills from 0% to 100% for the current step. The ring does not loop.
 - Download progress comes from the growing installer file, compared with the download size when that size is known. Other steps advance from the lines the manager prints. A step with no inner percentage stays at the last measured value until that step finishes.
 - The board is off by default. The operations panel has a Board/List button, and Package operation preferences has the same switch.
@@ -42,6 +43,14 @@ Successful update finished on the board, with a full ring:
 
 ![Finished update on the board](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-finished.png)
 
+A later ripgrep download put the card in Downloading, inside that column, while the ring showed the measured size:
+
+![Ripgrep download card in the Downloading column](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-downloading-column.png)
+
+After that download finished, the card settled in Done. The headers are at the top, and the columns share one height that fills the panel:
+
+![Finished ripgrep card in the Done column](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/board-done-columns.png)
+
 The Board/List switch restored the classic operation card:
 
 ![Classic list view of the same operations panel](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/unigetui-operations-board/list-view.png)
@@ -59,11 +68,14 @@ Package operation preferences, with the board switch on:
 ## What was tested
 - Windows 11, debug Avalonia build, portable settings copy.
 - Unit tests for the step tracker and the WinGet download meter: 11 passed on both net10.0 and the Windows target.
+- Board card motion tests: 5 passed.
 - On a real window: board columns, a card in Downloading at 0% and later at 98%, a card in Verifying after that download, a card in Installing at 0% while the live line said starting the install, a finished card in Done with a full ring, a failed card in Done at 100%, the List toggle, and the settings checkbox.
+- On the rebuilt board: a ripgrep installer download showed the card in Downloading, then sliding toward Done, then settled in Done. The headers stayed at the top, and the five columns shared one height that filled the panel.
 
 ## What was not tested
 - macOS and Linux windows were not run.
 - Other package managers were not exercised on a live window. The step tracker reads the same status and log lines those operations already produce.
+- A column change that arrives while a card is still settling was checked in the motion tests. The live ripgrep download finished quickly, so that overlap was not caught on the window.
 - Workflow runs on this pull request are waiting for a maintainer to approve them. This account cannot approve those runs.
 
 During the window check, the portable copy updated T3 Code from 0.1.17 to 0.1.18 and Postman from 12.26.0 to 12.42.3. An Android Studio update failed before changing the installed 2025.2, because that portable copy was missing the elevation helper. The VectorCraft update used for the download screenshots was canceled after the download, so VectorCraft stayed at 0.17.0.
