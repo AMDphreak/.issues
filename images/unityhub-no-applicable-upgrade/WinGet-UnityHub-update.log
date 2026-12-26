@@ -1,0 +1,29 @@
+2026-12-25 21:25:03.158 <I> [CORE] WinGet, version [1.30.320], activity [{733A6276-0784-4632-84C6-E73A3E659ED7}]
+2026-12-25 21:25:03.158 <I> [CORE] Process: winget.exe[18784], Level[0], Offset: 00007FFEEF9A0000
+2026-12-25 21:25:03.159 <I> [CORE] OS: Windows.Desktop v10.0.26300.10253
+2026-12-25 21:25:03.159 <I> [CORE] Command line Args: "C:\Users\rjamd\AppData\Local\Microsoft\WindowsApps\winget.exe"  update --id "Unity.UnityHub" --exact --source winget --accept-source-agreements --disable-interactivity --silent --include-unknown --accept-package-agreements --force
+2026-12-25 21:25:03.159 <I> [CORE] Package: Microsoft.DesktopAppInstaller v1.30.320.0
+2026-12-25 21:25:03.159 <I> [CORE] IsCOMCall:0; Caller: winget-cli
+2026-12-25 21:25:03.171 <I> [CLI ] WinGet invoked with arguments: 'update' '--id' 'Unity.UnityHub' '--exact' '--source' 'winget' '--accept-source-agreements' '--disable-interactivity' '--silent' '--include-unknown' '--accept-package-agreements' '--force'
+2026-12-25 21:25:03.172 <I> [CLI ] Found subcommand: update
+2026-12-25 21:25:03.172 <I> [CLI ] Leaf command to execute: root:upgrade
+2026-12-25 21:25:03.176 <I> [CLI ] Executing command: upgrade
+2026-12-25 21:25:03.191 <I> [REPO] Named source requested, found: winget
+2026-12-25 21:25:03.191 <I> [CLI ] Created authentication arguments. Mode: silent, Account: 
+2026-12-25 21:25:03.210 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:25:03.216 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:25:03.216 <I> [CORE] Found matching extension.
+2026-12-25 21:25:03.235 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:25:03.241 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:25:03.241 <I> [CORE] Found matching extension.
+2026-12-25 21:25:03.344 <I> [REPO] Opening database for ImmutableRead at 'C:\Program Files\WindowsApps\Microsoft.Winget.Source_2026.1226.226.27_neutral__8wekyb3d8bbwe\Public\index.db'
+2026-12-25 21:25:03.345 <I> [REPO] Opened SQLite Index with version [2.1], last write [2026-12-25 19:24:59.000]
+2026-12-25 21:25:03.409 <I> [REPO] Packaged source open for 'winget' succeeded in 186 ms [extensionLookup=18 ms, verifyContentIntegrity=10 ms, sqliteOpen=59 ms, mode=optimistic]
+2026-12-25 21:25:03.414 <I> [REPO] Creating new SQLite Index with version [Latest] at ':memory:'
+2026-12-25 21:25:03.421 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:25:04.206 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:25:06.164 <I> [REPO] Opening database for ReadWrite at 'C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\Microsoft.Winget.Source_8wekyb3d8bbwe\installed.db'
+2026-12-25 21:25:06.166 <I> [REPO] Opened SQLite Index with version [1.7], last write [2026-12-25 21:25:02.000]
+2026-12-25 21:25:06.223 <I> [CLI ] Found one app. App id: Unity.UnityHub App name: Unity Hub
+2026-12-25 21:25:06.231 <I> [REPO] Attempting to open pinning database: C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\pinning.db
+2026-12-25 21:25:06.249 <E> [CLI ] Terminating context: 0x8a15002b at C:\__w\1\s\external\pkg\src\AppInstallerCLICore\Workflows\UpdateFlow.cpp:c2

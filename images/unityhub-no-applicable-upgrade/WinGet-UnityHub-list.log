@@ -1,0 +1,46 @@
+2026-12-25 22:48:36.051 <I> [CORE] WinGet, version [1.30.320], activity [{9F9EC485-9B83-404B-8827-680D61105EB1}]
+2026-12-25 22:48:36.051 <I> [CORE] Process: winget.exe[28900], Level[0], Offset: 00007FFEEF9A0000
+2026-12-25 22:48:36.052 <I> [CORE] OS: Windows.Desktop v10.0.26300.10253
+2026-12-25 22:48:36.052 <I> [CORE] Command line Args: "C:\Users\rjamd\AppData\Local\Microsoft\WindowsApps\winget.exe" list --id Unity.UnityHub --accept-source-agreements
+2026-12-25 22:48:36.052 <I> [CORE] Package: Microsoft.DesktopAppInstaller v1.30.320.0
+2026-12-25 22:48:36.052 <I> [CORE] IsCOMCall:0; Caller: winget-cli
+2026-12-25 22:48:36.061 <I> [CLI ] WinGet invoked with arguments: 'list' '--id' 'Unity.UnityHub' '--accept-source-agreements'
+2026-12-25 22:48:36.062 <I> [CLI ] Found subcommand: list
+2026-12-25 22:48:36.062 <I> [CLI ] Leaf command to execute: root:list
+2026-12-25 22:48:36.064 <I> [CLI ] Executing command: list
+2026-12-25 22:48:36.073 <I> [REPO] Default source requested, multiple sources available, adding all to source references.
+2026-12-25 22:48:36.073 <I> [REPO] Adding to source references msstore
+2026-12-25 22:48:36.074 <I> [CORE] Default proxy is not set
+2026-12-25 22:48:36.074 <I> [REPO] REST HTTP Client helper does not use proxy
+2026-12-25 22:48:36.074 <I> [REPO] Adding to source references winget
+2026-12-25 22:48:36.074 <I> [REPO] Skipping explicit source reference winget-font
+2026-12-25 22:48:36.074 <I> [CLI ] Created authentication arguments. Mode: silentPreferred, Account: 
+2026-12-25 22:48:36.086 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 22:48:36.090 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 22:48:36.090 <I> [CORE] Found matching extension.
+2026-12-25 22:48:36.094 <I> [REPO] Multiple sources available, creating aggregated source.
+2026-12-25 22:48:36.094 <I> [REPO] Adding to aggregated source: msstore
+2026-12-25 22:48:36.097 <I> [REPO] Authentication node not found. Assuming authentication type none.
+2026-12-25 22:48:36.098 <I> [REPO] Adding to aggregated source: winget
+2026-12-25 22:48:36.105 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 22:48:36.109 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 22:48:36.109 <I> [CORE] Found matching extension.
+2026-12-25 22:48:36.160 <I> [REPO] Opening database for ImmutableRead at 'C:\Program Files\WindowsApps\Microsoft.Winget.Source_2026.1226.352.41_neutral__8wekyb3d8bbwe\Public\index.db'
+2026-12-25 22:48:36.161 <I> [REPO] Opened SQLite Index with version [2.1], last write [2026-12-25 20:51:18.000]
+2026-12-25 22:48:36.192 <I> [REPO] Packaged source open for 'winget' succeeded in 93 ms [extensionLookup=11 ms, verifyContentIntegrity=6 ms, sqliteOpen=28 ms, mode=optimistic]
+2026-12-25 22:48:36.196 <I> [REPO] Creating new SQLite Index with version [Latest] at ':memory:'
+2026-12-25 22:48:36.199 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 22:48:36.460 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 22:48:37.382 <I> [REPO] Opening database for ReadWrite at 'C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\StoreEdgeFD\installed.db'
+2026-12-25 22:48:37.383 <I> [REPO] Opened SQLite Index with version [1.7], last write [2026-12-25 19:53:12.000]
+2026-12-25 22:48:37.385 <I> [REPO] Sending http POST request to: https://storeedgefd.dsx.mp.microsoft.com/v9.0/manifestSearch
+2026-12-25 22:48:37.555 <I> [REPO] Response status: 200
+2026-12-25 22:48:37.555 <I> [REPO] Sending http GET request to: https://storeedgefd.dsx.mp.microsoft.com/v9.0/packageManifests/Unity.UnityHub?Market=US
+2026-12-25 22:48:37.590 <I> [REPO] Response status: 200
+2026-12-25 22:48:37.593 <I> [REPO] Opening database for ReadWrite at 'C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\Microsoft.Winget.Source_8wekyb3d8bbwe\installed.db'
+2026-12-25 22:48:37.594 <I> [REPO] Opened SQLite Index with version [1.7], last write [2026-12-25 21:35:26.000]
+2026-12-25 22:48:37.644 <I> [REPO] Attempting to open pinning database: C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\pinning.db
+2026-12-25 22:48:37.644 <I> [REPO] Did not find a Version for { > 4.0.4.65535 }
+2026-12-25 22:48:37.645 <I> [REPO] Did not find a Version for { < 4.0.3.65535 }
+2026-12-25 22:48:37.645 <I> [REPO] Did not find a Version for { 3.22.6.65535 }
+2026-12-25 22:48:37.671 <I> [CLI ] Leaf command succeeded: root:list

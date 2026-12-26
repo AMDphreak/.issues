@@ -1,0 +1,54 @@
+2026-12-25 21:13:23.384 <I> [CORE] WinGet, version [1.30.320], activity [{2BAF827F-385B-4FD8-9B38-8CFD68C0EF91}]
+2026-12-25 21:13:23.385 <I> [CORE] Process: winget.exe[25224], Level[0], Offset: 00007FFEEF9A0000
+2026-12-25 21:13:23.385 <I> [CORE] OS: Windows.Desktop v10.0.26300.10253
+2026-12-25 21:13:23.385 <I> [CORE] Command line Args: "C:\Users\rjamd\AppData\Local\Microsoft\WindowsApps\winget.exe"  update --id "ArtCraft.CraftLauncher" --exact --source winget --accept-source-agreements --disable-interactivity --silent --include-unknown --accept-package-agreements --force
+2026-12-25 21:13:23.386 <I> [CORE] Package: Microsoft.DesktopAppInstaller v1.30.320.0
+2026-12-25 21:13:23.386 <I> [CORE] IsCOMCall:0; Caller: winget-cli
+2026-12-25 21:13:23.397 <I> [CLI ] WinGet invoked with arguments: 'update' '--id' 'ArtCraft.CraftLauncher' '--exact' '--source' 'winget' '--accept-source-agreements' '--disable-interactivity' '--silent' '--include-unknown' '--accept-package-agreements' '--force'
+2026-12-25 21:13:23.397 <I> [CLI ] Found subcommand: update
+2026-12-25 21:13:23.397 <I> [CLI ] Leaf command to execute: root:upgrade
+2026-12-25 21:13:23.400 <I> [CLI ] Executing command: upgrade
+2026-12-25 21:13:23.411 <I> [REPO] Named source requested, found: winget
+2026-12-25 21:13:23.411 <I> [CLI ] Created authentication arguments. Mode: silent, Account: 
+2026-12-25 21:13:23.428 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.433 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.433 <I> [CORE] Found matching extension.
+2026-12-25 21:13:23.439 <I> [REPO] Source `winget` after auto update time [15 mins]; it has been at least 16 mins
+2026-12-25 21:13:23.449 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.455 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.455 <I> [CORE] Found matching extension.
+2026-12-25 21:13:23.660 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Fonts.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.665 <I> [CORE] Examining extension: PFN = Microsoft.Winget.Source_8wekyb3d8bbwe, ID = IndexDB
+2026-12-25 21:13:23.665 <I> [CORE] Found matching extension.
+2026-12-25 21:13:23.745 <I> [REPO] Opening database for ImmutableRead at 'C:\Program Files\WindowsApps\Microsoft.Winget.Source_2026.1226.226.27_neutral__8wekyb3d8bbwe\Public\index.db'
+2026-12-25 21:13:23.746 <I> [REPO] Opened SQLite Index with version [2.1], last write [2026-12-25 19:24:59.000]
+2026-12-25 21:13:23.797 <I> [REPO] Packaged source open for 'winget' succeeded in 149 ms [extensionLookup=17 ms, verifyContentIntegrity=18 ms, sqliteOpen=48 ms, mode=optimistic]
+2026-12-25 21:13:23.803 <I> [REPO] Creating new SQLite Index with version [Latest] at ':memory:'
+2026-12-25 21:13:23.808 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:13:24.312 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:13:25.684 <I> [REPO] Opening database for ReadWrite at 'C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\Microsoft.Winget.Source_8wekyb3d8bbwe\installed.db'
+2026-12-25 21:13:25.685 <I> [REPO] Opened SQLite Index with version [1.7], last write [2026-12-25 21:09:30.000]
+2026-12-25 21:13:25.710 <I> [CLI ] Found one app. App id: ArtCraft.CraftLauncher App name: ArtCraft Launcher
+2026-12-25 21:13:25.715 <I> [REPO] Attempting to open pinning database: C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\pinning.db
+2026-12-25 21:13:25.716 <I> [CORE] WinINet downloading from url: https://cdn.winget.microsoft.com/cache/manifests/a/ArtCraft/CraftLauncher/0.21.3/15d8
+2026-12-25 21:13:25.717 <I> [CORE] Default proxy is not set
+2026-12-25 21:13:25.778 <I> [CORE] Download hash: abcb2abf90977a037905d1bf455201776bd45d601c4bf7bd40a61e83cfee2a80
+2026-12-25 21:13:25.778 <I> [CORE] Download completed.
+2026-12-25 21:13:25.786 <I> [CLI ] Manifest fields: Name [ArtCraft Launcher], Version [0.21.3]
+2026-12-25 21:13:25.807 <I> [CLI ] Generated temp download path: C:\Users\rjamd\AppData\Local\Temp\WinGet\ArtCraft.CraftLauncher.0.21.3\acac44bfcac1bd668ce1951666647fd84309200db480e382e20004b49d9d3d9b
+2026-12-25 21:13:25.807 <I> [CLI ] Installer download headers: 
+2026-12-25 21:13:25.807 <I> [CORE] Downloading to path: C:\Users\rjamd\AppData\Local\Temp\WinGet\ArtCraft.CraftLauncher.0.21.3\acac44bfcac1bd668ce1951666647fd84309200db480e382e20004b49d9d3d9b
+2026-12-25 21:13:25.808 <I> [CORE] DeliveryOptimization downloading from url: https://github.com/storytold/craft-launcher/releases/download/v0.21.3/artcraft-launcher-0.21.3-windows-x64.msi
+2026-12-25 21:13:27.402 <I> [CORE] Download completed.
+2026-12-25 21:13:27.464 <I> [CORE] Started applying motw to C:\Users\rjamd\AppData\Local\Temp\WinGet\ArtCraft.CraftLauncher.0.21.3\acac44bfcac1bd668ce1951666647fd84309200db480e382e20004b49d9d3d9b with zone: 3
+2026-12-25 21:13:27.468 <I> [CORE] Finished applying motw
+2026-12-25 21:13:27.480 <I> [CLI ] Installer hash verified
+2026-12-25 21:13:27.481 <I> [CLI ] Successfully renamed downloaded installer. Path: C:\Users\rjamd\AppData\Local\Temp\WinGet\ArtCraft.CraftLauncher.0.21.3\artcraft-launcher-0.21.3-windows-x64.msi
+2026-12-25 21:13:27.481 <I> [CORE] Started applying motw to C:\Users\rjamd\AppData\Local\Temp\WinGet\ArtCraft.CraftLauncher.0.21.3\artcraft-launcher-0.21.3-windows-x64.msi with zone: 2
+2026-12-25 21:13:27.482 <I> [CORE] Finished applying motw
+2026-12-25 21:13:27.482 <I> [REPO] Creating new SQLite Index with version [Latest] at ':memory:'
+2026-12-25 21:13:27.485 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:13:27.750 <I> [REPO] Reading MSI UpgradeCodes
+2026-12-25 21:25:35.985 <I> [CLI ] Installer args: /quiet /norestart /log "C:\Users\rjamd\AppData\Local\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir\ArtCraft.CraftLauncher.0.21.3-26-12-25-21-25-35.log" ALLUSERS=1
+2026-12-25 21:25:37.177 <E> [CLI ] MsiInstallProduct installer failed: 1603
+2026-12-25 21:25:37.178 <E> [CLI ] Terminating context: 0x8a150049 at C:\__w\1\s\external\pkg\src\AppInstallerCLICore\Workflows\InstallFlow.cpp:22f
