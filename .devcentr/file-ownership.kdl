@@ -1,0 +1,23 @@
+// Who is responsible for files this repo maintains.
+// Schemas stay in their own catalogs. Key lifecycle stays in config-lifecycle indexes.
+// Switchyard reads this file plus catalogs/file-roles.kdl. It does not keep a third copy.
+
+catalog "file-ownership" version "1" {
+  owner "dev-centr/config-file-ownership" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file ".devcentr/file-ownership.kdl" {
+      scope sole
+      role "Ownership claims for files this repo maintains."
+    }
+  }
+
+  owner "dev-centr/always-push-repos" {
+    repository "https://github.com/dev-centr/agent-rules"
+    glyph agents
+    file ".agent-push-policy.json5" {
+      scope sole
+      role "Declares that this .issues repository is always committed and pushed whenever used."
+    }
+  }
+}

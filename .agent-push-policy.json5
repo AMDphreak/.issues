@@ -1,0 +1,5 @@
+{
+  schema: "agent-push-policy/1",
+  policy: "always-push",
+  reason: "Issue submissions and media backups in .issues must be pushed whenever used so every machine and forge link stays in sync.",
+}
