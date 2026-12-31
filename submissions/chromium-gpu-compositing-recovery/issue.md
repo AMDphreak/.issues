@@ -18,8 +18,11 @@ Add a bounded, cooldown-gated hardware compositing re-acquisition path behind `f
 - Preserve permanent fallback for `--disable-gpu`, explicit `DisableHardwareAcceleration()`, SwiftShader-for-WebGL flags, blocklist/capability rejections in `UpdateGpuFeatureInfo()` and `VizProcessTransportFactory`, `DidFailInitialize()`, and Android/ChromeOS/Fuchsia.
 - On retry, cleanly shut down any software or wedged GPU process (`ForceShutdown()`), restore `GpuMode` and `fallback_modes_`, notify watchers via `CompositingModeWatcher::CompositingModeRestoredToHardware()`, and recreate compositor `LayerTreeFrameSink`s.
 
-## Draft Implementation & Verification Plan
+## Implementation & Verification
 
-- Local Chromium branch: `A:\code\chromium\src`, branch `gpu-compositing-recovery` (commit `7c3f38b493`, base `07b4f15336dd` / `162.0.8251.0`).
-- Local Electron patch branch: `A:\code\github.com\AMDphreak\.forks\electron`, branch `fix/gpu-compositing-recovery` (commit `a1f5899`, `patches/chromium/fix_reacquire_hardware_gpu_compositing_after_transient_fallback.patch`).
-- Unit tests written in `content_unittests` (`GpuDataManagerImplPrivateRecoveryTest.*`, 11 tests) and `viz_unittests` (`CompositingModeReporterImplTest.FallbackAndRestoreNotifyWatchers`). Pending Windows 11 SDK `10.0.28000.x` install to compile and run locally.
+- Local Chromium branch: `A:\code\chromium\src`, branch `gpu-compositing-recovery` (commit `070b309d03`, base `07b4f15336dd` / `162.0.8251.0`).
+- Local Electron patch branch: `A:\code\github.com\AMDphreak\.forks\electron`, branch `fix/gpu-compositing-recovery` (commit `b9c49c7`, `patches/chromium/fix_reacquire_hardware_gpu_compositing_after_transient_fallback.patch`).
+- Also fixes `OnGpuBlocked()` passing `gpu_feature_info_` by const-ref into `UpdateGpuFeatureInfo()` (aliasing overwrite with `ComputeGpuFeatureInfoWithNoGpu()`) and tracks `has_synthetic_no_gpu_feature_info_` so synthetic all-disabled info never poisons `gpu_feature_info_for_hardware_gpu_`.
+- Verified locally with VS 2022 `17.14.47`, Windows SDK `10.0.28000.3231`, `treat_warnings_as_errors=false`:
+  - `viz_unittests --gtest_filter="CompositingModeReporterImplTest.*"`: `1/1 passed` (`50 ms`).
+  - `content_unittests --gtest_filter="GpuDataManagerImplPrivate*"`: `56 passed, 1 skipped` (`0 failed`, including all 11 new `GpuDataManagerImplPrivateRecoveryTest.*` tests).
