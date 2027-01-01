@@ -10,15 +10,15 @@ media: none
 
 ## Summary
 
-Hi! Maximised desktop apps were landing in Echo's games list. On my PC that included Cursor, Remote Desktop, and Screen Snap. VS Code and Visual Studio already stay off that list when they fill the monitor.
+Hi! Maximised desktop apps were landing in Echo's games list. On this PC the second monitor has no taskbar, so a maximised Cursor window filled that screen. Echo treats any unknown window that covers a monitor as a game, and it used the window title, so `games.json` got "Grok Build" pointing at `Cursor.exe`. Remote Desktop and Screen Snap were stored the same way.
 
-This PR tries to keep those desktop apps out of game detection:
+This PR tries to keep those desktop windows out of game detection:
 
-- Ignore Cursor, Grok Bot, Remote Desktop, and Screen Snap the same way as other maximised desktop programs
-- Drop any of those names already stored in `games.json` the next time Echo reads the list
-- Add a unit test for the maximised desktop-app case
+- A maximised window, or a window with a title bar, no longer counts as fullscreen just because it covers the monitor
+- Cursor, Remote Desktop, and Screen Snap stay off the ignore-list path as well, and names already stored in `games.json` are dropped the next time Echo reads the list
+- The same maximised-window check is on the Linux size fallback, so a maximised window is not treated as fullscreen there either
 
-The default recorder mode is still "Desktop + games". This change is about game detection, not that setting.
+Known games and games added by hand still count in a window. Borderless and exclusive fullscreen windows with no title bar still count as games when Echo does not know the program.
 
 Happy to adjust anything that doesn't fit the project's taste.
 
