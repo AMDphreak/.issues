@@ -73,6 +73,18 @@ Windows 11 (build 26300), a debug build of this branch with its own settings. Di
 
 `.\scripts\cargo-guard.cmd test -p rf-app --lib look::structured` and the viewer and preview-pane tests for these extensions passed.
 
+**Review fixes (2027-01-01)**
+
+gelenmedya reported five preview faults, and n3vzery reported the same cut in `cap()`. Commit `da774f257` fixes them and adds a test for each:
+
+- A preview longer than 1 MiB is cut on a letter boundary.
+- A KDL multiline string with a non-ASCII letter still dedents.
+- Nested KDL type annotations stop at the depth limit instead of overflowing the stack.
+- A `::: lang` block closes its code fence.
+- `me@example.com` keeps its `@`.
+
+The crates.io `sdlang` crate 0.0.1 still fails on a normal block such as `author {` on its own line, so this pull request keeps the in-tree parser. KDL already has the maintained `kdl` crate; rustyfiles asks before a new dependency. CentrMark has no Rust crate, and the reference parser is AGPL, which this MIT tree cannot take.
+
 **Leak check**
 
 Not needed. The preview reads the file once and keeps nothing extra after the window closes.
