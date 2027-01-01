@@ -17,11 +17,11 @@ AsciiDoc is markup for technical writing. A `.adoc` or `.asciidoc` file is a doc
 
 **How I tried it**
 
-Windows 11 (build 26300), a debug build of this branch with its own settings. The preview pane and DirectLook both opened `notes.adoc` as a page: the heading, the note, the rust block, the list and the link.
+Windows 11 (build 26300), a debug build of this branch with its own settings. The preview pane and DirectLook both opened `notes.adoc` as a page: the heading, the bold name, the note, the list, the rust block and the link.
 
-![The preview pane showing notes.adoc as a page](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-asciidoc-preview/preview-pane.png)
+![The preview pane showing notes.adoc as a page](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-asciidoc-preview/preview-pane-2.png)
 
-![DirectLook showing notes.adoc as a page](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-asciidoc-preview/directlook.png)
+![DirectLook showing notes.adoc as a page](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-asciidoc-preview/directlook-2.png)
 
 `.\scripts\cargo-guard.cmd test -p rf-app --lib` passed, including the AsciiDoc reader tests, the viewer picker, and the preview-pane text-type test.
 
