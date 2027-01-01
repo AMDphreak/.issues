@@ -1,13 +1,13 @@
 **What was wrong and why**
 
-A `.kdl`, `.sdl` / `.sdlang` or `.cmk` file opened as raw text in DirectLook and in the preview pane. Those formats are trees or documents, so the raw lines hide the structure.
+A `.kdl`, `.sdl` / `.sdlang` or `.cmk` file opened as raw text in DirectLook and in the preview pane. Those formats are trees or documents, so the raw lines hide the structure. Add-ons cannot draw inside DirectLook or the pane, so this belongs in the app.
 
 **What this changes**
 
 - DirectLook (Space) and the preview pane show a KDL or SDL file as a nested list of names, values and attributes.
 - A CentrMark file shows its SDL frontmatter as properties, then the page: headings, quotes, warnings, checklists and language islands.
 - A file the parser cannot follow still opens as its source.
-- No new dependency. Add-ons cannot draw inside DirectLook or the pane, so this is in the app itself.
+- No new dependency.
 
 **How I tried it**
 
@@ -20,6 +20,10 @@ Windows 11 (build 26300), a debug build of this branch with its own settings. Di
 ![DirectLook showing a CentrMark file as a page](https://raw.githubusercontent.com/AMDphreak/.issues/main/images/rustyfiles-structured-preview/directlook-centrmark.png)
 
 `.\scripts\cargo-guard.cmd test -p rf-app --lib look::structured` and the viewer and preview-pane tests for these extensions passed.
+
+**Leak check**
+
+Not needed. The preview reads the file once and keeps nothing extra after the window closes.
 
 **What I did not try**
 
