@@ -2,6 +2,48 @@
 
 A `.kdl`, `.sdl` / `.sdlang` or `.cmk` file opened as raw text in DirectLook and in the preview pane. Those formats are trees or documents, so the raw lines hide the structure. Add-ons cannot draw inside DirectLook or the pane, so this belongs in the app.
 
+**What these files are**
+
+These names are uncommon outside the projects that already use them. The short notes below say what each file is. Each note links a longer page and the official docs.
+
+**KDL** (the KDL Document Language) is a text format for a tree of named nodes. A `.kdl` file stores config or other data a program will read: names, values, properties, and nested children. It is not a written document. KDL grew out of SDLang. The current spec is KDL 2.0.0.
+
+- Home and playground: https://kdl.dev/
+- Spec: https://kdl.dev/spec/
+- Short page: https://wiki.devcentr.org/wiki/Reference:KDL
+
+```kdl
+package {
+  name my-pkg
+  version "1.2.3"
+  dependencies {
+    lodash "^3.2.1" optional=#true
+  }
+}
+```
+
+**SDL** in this pull request means **SDLang** (Simple Declarative Language). A `.sdl` or `.sdlang` file is also a tree of named tags, used for config. It is not the SDL graphics library from https://libsdl.org/. Search for "SDLang" or "sdlang.org" if you need the language.
+
+- Home: https://sdlang.org/
+- Language guide: https://github.com/dlang-community/SDLang-D/wiki/Language-Guide
+- Short page: https://wiki.devcentr.org/wiki/Reference:SDLang
+
+```sdl
+title "Hello"
+author {
+  name "Jane Writer"
+}
+```
+
+**CentrMark** is markup for technical writing. A `.cmk` file is a document: headings, paragraphs, quotes, warnings, lists, and fenced code. The block between `---` lines is frontmatter, written in SDLang rather than YAML. CentrMark is not a config format.
+
+- Project docs: https://dev-centr.github.io/centrmark/
+- Repository: https://github.com/dev-centr/centrmark
+- Informal spec: https://github.com/dev-centr/centrmark/blob/main/spec/informal.adoc
+- Short page: https://wiki.devcentr.org/wiki/Reference:CentrMark
+
+KDL and SDLang are data. CentrMark is a document.
+
 **What this changes**
 
 - DirectLook (Space) and the preview pane show a KDL or SDL file as a nested list of names, values and attributes.
